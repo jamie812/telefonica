@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Talent Partner — Telefónica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue-deep: #0B2739;
+            --blue-brand: #0066FF;
+            --blue-mid: #0F6475;
+            --blue-teal: #1B8697;
+            --blue-light: #E8F4F8;
+            --blue-glow: #00A3E0;
+            --white: #FFFFFF;
+            --off-white: #F7F9FA;
+            --grey-light: #E8EBED;
+            --grey-mid: #8A9BAE;
+            --grey-text: #4A5568;
+            --accent-green: #00C7B1;
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--blue-deep);
+            background: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============ NAV ============ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(11, 39, 57, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo .dots {
+            display: grid;
+            grid-template-columns: repeat(3, 8px);
+            grid-template-rows: repeat(2, 8px);
+            gap: 3px;
+        }
+
+        .nav-logo .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue-brand);
+        }
+
+        .nav-logo .dot:nth-child(2),
+        .nav-logo .dot:nth-child(3) { background: transparent; }
+
+        .nav-logo-text {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            min-height: 100vh;
+            background: var(--blue-deep);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 199, 177, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 102, 255, 0.12);
+            border: 1px solid rgba(0, 102, 255, 0.25);
+            color: var(--blue-glow);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.45rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 2rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.2s;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-weight: 300;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            line-height: 1.08;
+            color: var(--white);
+            letter-spacing: -0.03em;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.35s;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--blue-glow);
+            font-weight: 400;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.55);
+            max-width: 560px;
+            line-height: 1.65;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.5s;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.65s;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .hero-meta-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.35);
+            font-weight: 500;
+        }
+
+        .hero-meta-value {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.85);
+            font-weight: 400;
+        }
+
+        /* ============ SECTIONS ============ */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--blue-brand);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--blue-deep);
+            margin-bottom: 1rem;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--blue-mid);
+        }
+
+        .section-intro {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--grey-text);
+            max-width: 640px;
+            margin-bottom: 3rem;
+        }
+
+        /* ============ ABOUT ============ */
+        .about {
+            background: var(--off-white);
+            border-top: 1px solid var(--grey-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .about-stat {
+            background: var(--white);
+            border: 1px solid var(--grey-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .about-stat-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--blue-brand);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .about-stat-desc {
+            font-size: 0.82rem;
+            color: var(--grey-mid);
+            line-height: 1.4;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--grey-text);
+            margin-bottom: 1.25rem;
+        }
+
+        .about-values {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .about-value-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--blue-deep);
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.55rem 1.1rem;
+            border-radius: 100px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* ============ ROLE ============ */
+        .role {
+            background: var(--white);
+        }
+
+        .role-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .role-list {
+            list-style: none;
+        }
+
+        .role-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--grey-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--grey-text);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .role-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            min-width: 6px;
+            background: var(--blue-brand);
+            border-radius: 50%;
+            margin-top: 0.55rem;
+        }
+
+        .role-right-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--blue-deep);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: var(--blue-light);
+            color: var(--blue-mid);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+        }
+
+        /* ============ PROCESS ============ */
+        .process {
+            background: var(--blue-deep);
+            color: var(--white);
+        }
+
+        .process .section-label {
+            color: var(--accent-green);
+        }
+
+        .process .section-title {
+            color: var(--white);
+        }
+
+        .process .section-title em {
+            color: var(--blue-glow);
+        }
+
+        .process .section-intro {
+            color: rgba(255,255,255,0.55);
+        }
+
+        .process-carousel-wrapper {
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .process-carousel {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 1rem;
+        }
+
+        .process-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .process-card {
+            min-width: 300px;
+            max-width: 300px;
+            scroll-snap-align: start;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex-shrink: 0;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .process-card:hover {
+            border-color: rgba(0, 102, 255, 0.3);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .process-card-number {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: var(--blue-glow);
+            line-height: 1;
+        }
+
+        .process-card-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--white);
+            line-height: 1.3;
+        }
+
+        .process-card-desc {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.65;
+            flex: 1;
+        }
+
+        .process-card-meta {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.35);
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .process-card-meta svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--blue-glow);
+        }
+
+        .process-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .process-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .process-dot.active {
+            background: var(--blue-glow);
+            transform: scale(1.25);
+        }
+
+        .process-nav {
+            display: flex;
+            gap: 0.5rem;
+            position: absolute;
+            top: -3.5rem;
+            right: 0;
+        }
+
+        .process-nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04);
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .process-nav-btn:hover {
+            border-color: rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.08);
+            color: var(--white);
+        }
+
+        @media (max-width: 600px) {
+            .process-card {
+                min-width: 260px;
+                max-width: 260px;
+            }
+            .process-nav {
+                display: none;
+            }
+        }
+
+        /* ============ WHY JOIN ============ */
+        .why-join {
+            background: var(--off-white);
+            border-top: 1px solid var(--grey-light);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            border: 1px solid var(--grey-light);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            border-color: var(--blue-brand);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 102, 255, 0.08);
+        }
+
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--blue-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .benefit-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--blue-brand);
+        }
+
+        .benefit-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            color: var(--blue-deep);
+        }
+
+        .benefit-desc {
+            font-size: 0.85rem;
+            color: var(--grey-text);
+            line-height: 1.6;
+        }
+
+        /* ============ PREP TIPS ============ */
+        .prep {
+            background: var(--white);
+        }
+
+        .prep-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .prep-card {
+            border: 1px solid var(--grey-light);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .prep-card-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: var(--blue-deep);
+        }
+
+        .prep-card ul {
+            list-style: none;
+        }
+
+        .prep-card li {
+            padding: 0.6rem 0;
+            font-size: 0.9rem;
+            color: var(--grey-text);
+            line-height: 1.55;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .prep-card li:last-child { border-bottom: none; }
+
+        .prep-card li .check {
+            color: var(--accent-green);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 0.1rem;
+            min-width: 16px;
+        }
+
+        /* ============ CTA ============ */
+        .cta {
+            background: var(--blue-deep);
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,102,255,0.12) 0%, transparent 70%);
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-family: var(--font-display);
+            font-weight: 300;
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta h2 em {
+            font-style: italic;
+            color: var(--blue-glow);
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.5);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--blue-brand);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: #0055D4;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(0,102,255,0.3);
+        }
+
+        .cta-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .cta-btn:hover svg {
+            transform: translateX(2px);
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            background: var(--blue-deep);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: var(--white);
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+
+            .about-grid,
+            .role-columns,
+            .prep-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-meta {
+                gap: 1.25rem;
+            }
+
+            .about-stat-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section { padding: 3.5rem 1.25rem; }
+
+            .about-stat-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero { padding: 5rem 1.25rem 3rem; }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <div class="dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <span class="nav-logo-text">Telefónica</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#role">The Role</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#why">Why Join</a></li>
+                <li><a href="#prep">Prepare</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">Now Hiring</div>
+            <h1>Senior Talent Partner <em>at Telefónica</em></h1>
+            <p class="hero-subtitle">Help us find the people who'll build the future of connectivity. This is your invitation to join one of the world's most established telecoms companies in a role that truly shapes the business.</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Location</span>
+                    <span class="hero-meta-value">London, UK — Hybrid</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Contract</span>
+                    <span class="hero-meta-value">Permanent, Full-Time</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Level</span>
+                    <span class="hero-meta-value">Senior</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span class="hero-meta-label">Team</span>
+                    <span class="hero-meta-value">People &amp; Talent</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="section-inner fade-in">
+            <div class="about-grid">
+                <div>
+                    <span class="section-label">About Telefónica</span>
+                    <h2 class="section-title">A century of connecting <em>people</em></h2>
+                    <div class="about-text">
+                        <p>Founded in Madrid in 1924, Telefónica has grown from a national telecoms provider into one of the largest telecommunications companies in the world. We operate across Europe and Latin America under brands you already know: Movistar, O2, and Vivo.</p>
+                        <p>Our mission is to deliver the best digital experience to all our customers by providing connectivity and advanced services tailored to their needs. With over 100 years behind us and a strategy built around transformation and growth, we're positioned to lead the next era of digital connectivity.</p>
+                        <p>Named the second most sustainable company in the world by TIME magazine, we're proving that scale and responsibility can go hand in hand.</p>
+                    </div>
+                    <div class="about-values">
+                        <span class="about-value-tag">Open</span>
+                        <span class="about-value-tag">Bold</span>
+                        <span class="about-value-tag">Trusted</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="about-stat-row">
+                        <div class="about-stat">
+                            <div class="about-stat-number">100+</div>
+                            <div class="about-stat-desc">Years connecting people across the globe</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-number">175+</div>
+                            <div class="about-stat-desc">Countries served every day</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-number">5.5m+</div>
+                            <div class="about-stat-desc">Customers worldwide</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-number">6,000+</div>
+                            <div class="about-stat-desc">Skilled professionals across 50+ nationalities</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROLE -->
+    <section class="role" id="role">
+        <div class="section-inner fade-in">
+            <span class="section-label">The Role</span>
+            <h2 class="section-title">What you'll <em>actually do</em></h2>
+            <p class="section-intro">This isn't a "post and pray" role. As a Senior Talent Partner, you'll be a strategic hiring partner embedded with the business, running end-to-end recruitment across our core practice areas.</p>
+
+            <div class="role-columns">
+                <div>
+                    <ul class="role-list">
+                        <li>Run end-to-end recruitment across Cloud, Cyber Security, Data, and AI practice areas</li>
+                        <li>Partner directly with hiring managers and senior leadership to understand role requirements and shape hiring strategy</li>
+                        <li>Design structured, fair interview processes that give every candidate a genuine shot</li>
+                        <li>Build and maintain proactive talent pools so you're always a step ahead of demand</li>
+                        <li>Write compelling job adverts that stand out in a crowded market</li>
+                        <li>Use a range of sourcing methods to build targeted pipelines for specialist and senior roles</li>
+                        <li>Keep the ATS (SmartRecruiters) clean with strong data hygiene and reporting</li>
+                        <li>Track, report on, and improve key hiring metrics</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="role-right-title">What success looks like</h3>
+                    <ul class="role-list">
+                        <li>You're seen as a trusted partner, not just someone who sends CVs</li>
+                        <li>Your hiring metrics tell a positive story: lower time-to-hire, strong offer acceptance rates, improving diversity across shortlists</li>
+                        <li>You've contributed something new — a process improvement, sourcing approach, or employer brand asset</li>
+                        <li>Candidates who don't get the job still leave the process feeling good about Telefónica</li>
+                    </ul>
+
+                    <div class="skill-tags">
+                        <span class="skill-tag">Full-cycle recruitment</span>
+                        <span class="skill-tag">Stakeholder management</span>
+                        <span class="skill-tag">Tech hiring</span>
+                        <span class="skill-tag">Sourcing strategy</span>
+                        <span class="skill-tag">Employer brand</span>
+                        <span class="skill-tag">Data-driven hiring</span>
+                        <span class="skill-tag">D&I advocacy</span>
+                        <span class="skill-tag">SmartRecruiters</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+        <div class="section-inner fade-in">
+            <span class="section-label">Interview Process</span>
+            <h2 class="section-title">What to <em>expect</em></h2>
+            <p class="section-intro">We believe in a transparent, structured process. No surprises. Here's exactly what each stage involves so you can prepare with confidence.</p>
+
+            <div class="process-carousel-wrapper">
+                <div class="process-nav">
+                    <button class="process-nav-btn" onclick="scrollCarousel(-1)" aria-label="Previous">&#8592;</button>
+                    <button class="process-nav-btn" onclick="scrollCarousel(1)" aria-label="Next">&#8594;</button>
+                </div>
+
+                <div class="process-carousel" id="processCarousel">
+                    <div class="process-card">
+                        <div class="process-card-number">01</div>
+                        <div class="process-card-title">Screening Call</div>
+                        <div class="process-card-desc">A friendly intro with the Talent Acquisition team. We'll walk through your background, talk about what you're looking for, and answer any initial questions about the role and company.</div>
+                        <div class="process-card-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            ~30 minutes — Video call
+                        </div>
+                    </div>
+
+                    <div class="process-card">
+                        <div class="process-card-number">02</div>
+                        <div class="process-card-title">Hiring Manager Interview</div>
+                        <div class="process-card-desc">A deeper conversation with the Hiring Manager. They'll go into detail around the company, the role, expectations, and team dynamics. This is as much your chance to interview us.</div>
+                        <div class="process-card-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            ~45-60 minutes — Video call
+                        </div>
+                    </div>
+
+                    <div class="process-card">
+                        <div class="process-card-number">03</div>
+                        <div class="process-card-title">Task &amp; Competency Stage</div>
+                        <div class="process-card-desc">A more formal format where you'll complete a presentation task or practical exercise, followed by competency-based questions in the STAR format. We'll share the brief in advance.</div>
+                        <div class="process-card-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            ~60 minutes — Video or in-person
+                        </div>
+                    </div>
+
+                    <div class="process-card">
+                        <div class="process-card-number">04</div>
+                        <div class="process-card-title">Offer &amp; Onboarding</div>
+                        <div class="process-card-desc">If it's a mutual fit, we'll move quickly. Expect a clear offer conversation covering compensation, benefits, and start date. We'll always follow up regardless of the outcome.</div>
+                        <div class="process-card-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            Typically within 1 week
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-dots" id="processDots">
+                    <button class="process-dot active" data-index="0" aria-label="Stage 1"></button>
+                    <button class="process-dot" data-index="1" aria-label="Stage 2"></button>
+                    <button class="process-dot" data-index="2" aria-label="Stage 3"></button>
+                    <button class="process-dot" data-index="3" aria-label="Stage 4"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY JOIN -->
+    <section class="why-join" id="why">
+        <div class="section-inner fade-in">
+            <span class="section-label">Why Telefónica</span>
+            <h2 class="section-title">What you'll <em>get here</em></h2>
+            <p class="section-intro">Beyond the role itself, here's what makes Telefónica a genuinely good place to build a career in talent.</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <div class="benefit-title">Hybrid &amp; Flexible</div>
+                    <div class="benefit-desc">A genuine hybrid model built on trust and flexibility. Collaborative office space combined with remote working that fits your life.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <div class="benefit-title">Learning &amp; Growth</div>
+                    <div class="benefit-desc">Continuous development opportunities, 6,500+ digital certifications across the team, and genuine career progression pathways.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="benefit-title">Inclusion &amp; Belonging</div>
+                    <div class="benefit-desc">Active employee networks including TogetHer, Pride, Neurodiversity, ELEVATE, and more. Diversity isn't a KPI here, it's the culture.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <div class="benefit-title">4-Day Week Pilot</div>
+                    <div class="benefit-desc">Telefónica is piloting a 4-day work week (32hrs at 88% salary) for some teams, reflecting a real commitment to how work is changing.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div class="benefit-title">Global Scale, Local Impact</div>
+                    <div class="benefit-desc">Work for a truly global company with strategic hubs in Spain, Brazil, the UK, and Germany, while making a tangible difference in UK hiring.</div>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div class="benefit-title">Sustainability Leaders</div>
+                    <div class="benefit-desc">Named second most sustainable company in the world by TIME. This isn't greenwashing; it's embedded in everything from strategy to operations.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREP TIPS -->
+    <section class="prep" id="prep">
+        <div class="section-inner fade-in">
+            <span class="section-label">Prepare</span>
+            <h2 class="section-title">Set yourself up for <em>success</em></h2>
+            <p class="section-intro">We want you to do your best. Here's how to prepare for each stage of the process.</p>
+
+            <div class="prep-grid">
+                <div class="prep-card">
+                    <h3 class="prep-card-title">Before your interviews</h3>
+                    <ul>
+                        <li><span class="check">✓</span> Explore telefonica.com, the Telefónica Tech careers page, and recent news</li>
+                        <li><span class="check">✓</span> Understand how Movistar, O2, and Vivo fit under the Telefónica umbrella</li>
+                        <li><span class="check">✓</span> Prepare 2-3 STAR examples that showcase stakeholder management, sourcing innovation, and hiring impact</li>
+                        <li><span class="check">✓</span> Think about what "great candidate experience" means to you and be ready to give examples</li>
+                        <li><span class="check">✓</span> Have questions ready. What do you genuinely want to know about the team, the tech, the culture?</li>
+                    </ul>
+                </div>
+
+                <div class="prep-card">
+                    <h3 class="prep-card-title">What we're looking for</h3>
+                    <ul>
+                        <li><span class="check">✓</span> Proven experience running full-cycle recruitment in tech or specialist environments</li>
+                        <li><span class="check">✓</span> Confidence partnering with senior stakeholders and influencing hiring decisions</li>
+                        <li><span class="check">✓</span> A sourcing mindset: you don't wait for candidates to apply, you go and find them</li>
+                        <li><span class="check">✓</span> Genuine passion for candidate experience and employer brand</li>
+                        <li><span class="check">✓</span> Data literacy: you use metrics to tell the story of your impact</li>
+                        <li><span class="check">✓</span> Comfort with ambiguity and pace. This is a growing, evolving team</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-inner">
+            <h2>Ready to shape how <em>Telefónica</em> hires?</h2>
+            <p>We don't believe hiring is a tick-box exercise. If you don't match every line of this pack but feel you'd be a great fit, we'd still love to hear from you.</p>
+            <a href="https://careers.smartrecruiters.com/telefonicatech" class="cta-btn" target="_blank" rel="noopener">
+                Apply Now
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Telefónica S.A. — This interview pack was created to help candidates prepare. <a href="https://www.telefonica.com/en/" target="_blank" rel="noopener">telefonica.com</a></p>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Carousel navigation
+        const carousel = document.getElementById('processCarousel');
+        const dots = document.querySelectorAll('.process-dot');
+        const cardWidth = 300 + 20; // card width + gap
+
+        function scrollCarousel(direction) {
+            const currentScroll = carousel.scrollLeft;
+            const currentIndex = Math.round(currentScroll / cardWidth);
+            const newIndex = Math.max(0, Math.min(3, currentIndex + direction));
+            carousel.scrollTo({ left: newIndex * cardWidth, behavior: 'smooth' });
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.dataset.index);
+                carousel.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+            });
+        });
+
+        carousel.addEventListener('scroll', () => {
+            const index = Math.round(carousel.scrollLeft / cardWidth);
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        });
+    </script>
+
+</body>
+</html>
